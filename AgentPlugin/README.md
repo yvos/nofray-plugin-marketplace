@@ -190,6 +190,20 @@ Add this repository as a Claude Code plugin marketplace:
 claude plugin marketplace add yvos/nofray-plugin-marketplace
 ```
 
+Turn on automatic updates for the marketplace. Claude Code leaves them off for
+third-party marketplaces, and its install commands have no option to enable
+them. The command below sets `autoUpdate` on the marketplace entry that the
+previous step added to your user settings, which is the same setting as
+**Enable auto-update** under `/plugin` > **Marketplaces**:
+
+```sh
+settings="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" && jq '.extraKnownMarketplaces["nofray-marketplace"].autoUpdate = true' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
+```
+
+Claude Code then refreshes the marketplace in the background after a session
+starts and updates NoFray when a new version is published. A running session
+keeps the version it loaded until you start a new one.
+
 Install the NoFray plugin:
 
 ```sh
@@ -296,8 +310,10 @@ The port in NoFray and the port in the client configuration must match.
 
 ## Update or remove in Codex CLI
 
-Refresh the Git marketplace and then update or reinstall the plugin as offered
-by the client:
+Codex refreshes configured Git marketplaces, and the plugins installed from
+them, in the background when it starts; no setting is needed. To update right
+away, refresh the Git marketplace; Codex then reinstalls the plugin from the
+new snapshot:
 
 ```sh
 codex plugin marketplace upgrade nofray-marketplace
@@ -315,7 +331,9 @@ installed plugin.
 
 ## Update or remove in Claude Code
 
-Refresh the marketplace and update the installed plugin:
+With automatic updates turned on during installation, Claude Code does this in
+the background. To update right away, refresh the marketplace and update the
+installed plugin:
 
 ```sh
 claude plugin marketplace update nofray-marketplace
