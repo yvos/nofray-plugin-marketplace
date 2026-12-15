@@ -97,6 +97,35 @@ gaps from other meetings or arbitrary files. Meeting reads do not authorize
 meeting-document writes; task changes still use the proposal, resolution,
 apply, and canonical readback workflow below.
 
+## Review meeting task proposals
+
+NoFray's own meeting processing suggests tasks per meeting. When the user asks to
+handle those suggestions, or a task you would create matches one, review the
+proposal instead of adding a separate task:
+
+1. Call `nofray_list_meeting_proposals` (optionally with `meetingID`, `status`,
+   or `query`), or read `openProposals` from `nofray_get_meeting`. Each proposal
+   lists its proposed fields, short source quotes, link candidate,
+   `availableActions`, and any `blockedReason`.
+2. Call `nofray_preview_meeting_proposal_decisions` with up to 50 decisions:
+   `createTask` (optionally with field `changes`), `linkTask`,
+   `linkTaskWithSuggestions`, `reject`, `rejectCreateTask`, `rejectLinkTask`,
+   or `acceptSuggestion`/`rejectSuggestion` with a `field` from
+   `pendingSuggestions`. Use only actions the proposal offers. Each item reports
+   `ready` or its own error.
+3. Show the user what will happen, then call
+   `nofray_apply_meeting_proposal_decisions` with the `previewID` and
+   `confirm: true`. Report each item's outcome and the returned task readback.
+   After a failed item, list the proposals again before a new preview.
+
+A `blockedReason` (for example `replacesManualTask` or `matchChanged`) or
+`suggestionNeedsChoiceInApp` means the user decides in NoFray. If
+`nofray_create_change_proposal` answers `matchingMeetingProposal`, review the
+listed proposal; repeat the create with
+`meetingProposalChoice: "createSeparately"` only when the user wants a separate
+task. Finding new suggestions, processing a meeting again, and undo are not MCP
+operations.
+
 ## Discover before acting
 
 1. Call `nofray_get_workspace_configuration` before every mutation session for

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.11 - 2026-12-15
+
+- Review meeting task proposals: list them with their status, and accept (with
+  changes), link, or reject them, or handle field suggestions, up to 50 per
+  confirmed preview, through the same actions as the meeting inspector.
+- Refuse a task create that clearly duplicates an open meeting proposal unless
+  the client confirms it should be created separately.
+
 ## 0.7.10 - 2026-10-22
 
 - Make standalone Project and Contact search, creation, editing, and lifecycle
