@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nofray",
-  "version": "0.7.11",
+  "version": "0.7.12",
   "description": "Manage NoFray tasks, projects, contacts, and notes through the live v2 contract; read meeting context.",
   "author": {
     "name": "NoFray"

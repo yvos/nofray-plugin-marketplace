@@ -157,6 +157,17 @@ write can advance the generation: discover fresh context before the next proposa
 and refresh after typed stale-context errors. Never increment a generation yourself
 or reuse an old receipt as current workspace context.
 
+## Change many tasks at once
+
+When the user asks to make the same kind of change to several existing tasks,
+such as completing a list of tasks or moving them to another project, do not
+run one proposal per task. Call `nofray_preview_task_updates` with the current
+context and up to 50 `{recordID, fields}` updates, using the same sparse fields
+as `updateRecord`. Show which items are `ready` and which were refused, then
+call `nofray_apply_task_updates` with the `previewID` and `confirm: true` after
+the user confirmed. Report each item's outcome; a failed item whose field changed
+since the preview needs a new preview. Creates, archive, restore, Inbox and delete stay single proposals.
+
 ## Query an exact task subset
 
 When the live `nofray_search_tasks` schema advertises structured selection, use

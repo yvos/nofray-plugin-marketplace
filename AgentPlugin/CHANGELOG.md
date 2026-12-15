@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.12 - 2026-12-15
+
+- Change up to 50 existing tasks with one preview and one confirmed apply, such
+  as completing many tasks at once; each task keeps its own checks and result.
+- A previewed task update stays applicable after other writes in the workspace,
+  unless the same field changed meanwhile.
+- A status or recurrence change needs the task otherwise unchanged since its
+  preview, so a recurring task is never completed twice.
+
 ## 0.7.11 - 2026-12-15
 
 - Review meeting task proposals: list them with their status, and accept (with
