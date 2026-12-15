@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.13 - 2026-12-15
+
+- Create or replace the Preparation or Notes of an existing meeting with one
+  preview and one confirmed apply, bound to the document's current revision.
+  Unsaved text in the app wins, and a running meeting command blocks the write.
+- Write Preparation task rows as `- [ ] [Title](task:<taskID>)`; NoFray turns
+  them into live task rows and reports rows it cannot resolve.
+
 ## 0.7.12 - 2026-12-15
 
 - Change up to 50 existing tasks with one preview and one confirmed apply, such

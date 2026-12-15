@@ -93,9 +93,39 @@ Preparation is background, own notes and an explicitly selected transcript are
 sources, minutes are output, and immutable history is evidence. Transcript
 responses are metadata-only. Preserve `missingTaskIDs`, omitted coverage,
 stale-context errors, and document revisions in the answer instead of filling
-gaps from other meetings or arbitrary files. Meeting reads do not authorize
-meeting-document writes; task changes still use the proposal, resolution,
+gaps from other meetings or arbitrary files. Meeting reads alone do not
+authorize a document write; task changes still use the proposal, resolution,
 apply, and canonical readback workflow below.
+
+## Write a meeting's Preparation or Notes
+
+When the user asks you to prepare a meeting or to write or update its notes, and
+discovery advertises `meetingDocumentWrite` with the role in
+`meetingDocumentWrite.roles`, write the document for an existing meeting:
+
+1. Read the current document with `nofray_get_meeting_document` and the role
+   `preparation` or `notes`. Keep its `revision` and `contentRevision`; when it
+   answers `documentNotFound`, no document exists yet.
+2. Call `nofray_preview_meeting_document_write` with `meetingID`, `role`, the
+   complete Markdown `body` and `expectedRevision` (the two values from step 1,
+   or `null` when no document exists). The body replaces the whole document: to
+   add text, keep the current body and send the complete result.
+3. In a Preparation, write each task row as `- [ ] [Title](task:<taskID>)` with a
+   task ID NoFray returned, under a `## Relevant tasks` heading so the app shows
+   it as a live task row. NoFray sets the title, details and checkbox from the
+   task. Report every row in `reportedRows`; such a row stays ordinary text or,
+   for an archived task, evidence only. Keep task rows you read back unchanged
+   to preserve them. You cannot add source citations.
+4. Show the user what will happen, then call
+   `nofray_apply_meeting_document_write` with the `previewID` and
+   `confirm: true`, and report the returned document.
+
+A `documentStale` answer means the document changed, often because the user's
+unsaved text was saved first: read it again and ask before replacing it.
+`meetingBusy` (or a `blockedReason`) means Prepare meeting, an analysis or
+minutes generation runs in NoFray; try again later. Minutes, new meetings,
+starting Prepare meeting or an analysis, and task changes are not document
+writes; tasks keep using the proposal workflow below.
 
 ## Review meeting task proposals
 
