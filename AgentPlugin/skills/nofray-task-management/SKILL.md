@@ -7,7 +7,12 @@ description: Use NoFray to find, inspect, create, update, schedule, assign, comp
 
 Use the NoFray MCP server as the source of truth for the mounted workspace. The
 NoFray macOS app must be running with its local MCP server enabled. The bundled
-connection targets `http://127.0.0.1:7341/mcp`. NoFray supports independent
+connection targets `http://127.0.0.1:7341/mcp` and names the plugin version
+in its query. When `nofray_get_workspace_configuration` reports `agentPlugin`
+with a `userAction` (an older plugin, or an app older than the plugin), tell
+the user once and keep working. With a shell you may run its update commands
+after the user agrees; the user then restarts the client to load the new
+plugin. NoFray supports independent
 Task, Project, and Contact records; a Project or Contact mutation does not
 require creating or changing a Task.
 
@@ -71,7 +76,12 @@ asks to turn those tasks into another result, use the read-only meeting routes
 when discovery advertises `meetingRead`:
 
 1. Call `nofray_search_meetings` with the narrowest useful title, date range, or
-   participant filter. Keep the returned meeting ID and match evidence.
+   participant filter. Keep the returned meeting ID and match evidence. Its
+   `calendarEvents` are events from the user's selected calendars that are not
+   saved as a meeting yet, read at the moment of the search; they have no
+   meeting ID or documents until saved. `calendarCoverage` reports the window
+   read and why events are missing (for example `calendarOff` or
+   `noCalendarAccess`); say so instead of concluding that no meeting exists.
 2. Call `nofray_get_meeting` with that ID. Its default scope is `meetingOnly`;
    request `scope: "series"` only when the user asks for a recurring series.
    State `status` (`openAndCompleted`, `openOnly`, or `completedOnly`) and
@@ -96,6 +106,25 @@ stale-context errors, and document revisions in the answer instead of filling
 gaps from other meetings or arbitrary files. Meeting reads alone do not
 authorize a document write; task changes still use the proposal, resolution,
 apply, and canonical readback workflow below.
+
+## Create a meeting
+
+When the user asks you to add or plan a meeting, or to prepare one that exists
+only as a calendar event, and discovery advertises `meetingCreate`:
+
+1. Search first with `nofray_search_meetings` around the date. Use an existing
+   meeting when it matches.
+2. Call `nofray_preview_meeting_create` with either the `calendarEventID` of a
+   row in `calendarEvents`, or `title`, `startAt` and optional `endAt` and
+   `participants` (`name`, plus `contactID` from `nofray_search_contacts` when
+   known) for a meeting that exists only in NoFray. `useExisting` means the
+   event already has a meeting; mention any `similarMeetingIDs` to the user.
+3. Show the user what will be saved, then call `nofray_apply_meeting_create`
+   with the `previewID` and `confirm: true`, and use the returned `meetingID`.
+
+NoFray never adds or changes calendar events and sends no invitations; a
+standalone meeting appears only in NoFray. `eventNotFound` means the event moved
+or was removed: search again.
 
 ## Write a meeting's Preparation or Notes
 
@@ -123,9 +152,10 @@ discovery advertises `meetingDocumentWrite` with the role in
 A `documentStale` answer means the document changed, often because the user's
 unsaved text was saved first: read it again and ask before replacing it.
 `meetingBusy` (or a `blockedReason`) means Prepare meeting, an analysis or
-minutes generation runs in NoFray; try again later. Minutes, new meetings,
-starting Prepare meeting or an analysis, and task changes are not document
-writes; tasks keep using the proposal workflow below.
+minutes generation runs in NoFray; try again later. Minutes, starting Prepare
+meeting or an analysis, and task changes are not document writes; tasks keep
+using the proposal workflow below. To write for a calendar event without a
+meeting, create the meeting first.
 
 ## Review meeting task proposals
 

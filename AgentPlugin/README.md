@@ -4,10 +4,15 @@ Use NoFray from a compatible AI agent to manage tasks, projects, and contacts,
 including their notes, and extract grounded tasks from client-held transcripts.
 The plugin combines:
 
-- the local NoFray MCP server at `http://127.0.0.1:7341/mcp`;
-- read-only meeting search, meeting bundles, and bounded meeting-document
-  reads through `nofray_search_meetings`, `nofray_get_meeting`, and
+- the local NoFray MCP server at `http://127.0.0.1:7341/mcp`; the connection
+  names the plugin version, so NoFray can report an outdated plugin in
+  workspace discovery (`agentPlugin`) with the update steps;
+- meeting search (including calendar events not saved as a meeting yet),
+  meeting bundles, and bounded meeting-document reads through
+  `nofray_search_meetings`, `nofray_get_meeting`, and
   `nofray_get_meeting_document`;
+- meeting creation from a calendar event or as a NoFray-only meeting through
+  `nofray_preview_meeting_create` and `nofray_apply_meeting_create`;
 - a NoFray management skill that recognizes tasks and action items, as well as
   direct Project/Contact work such as project notes and contact details;
 - a client-side transcript workflow: source-grounded task intent stays with the

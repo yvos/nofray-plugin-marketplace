@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.14 - 2026-12-16
+
+- Meeting search also lists events from the calendars selected in NoFray that
+  are not saved as a meeting yet, read from Calendar at the moment of the
+  search, with the window and any missing access in `calendarCoverage`.
+- Create a meeting with one preview and one confirmed apply: save a calendar
+  event as a meeting, or create a meeting that exists only in NoFray. NoFray
+  never writes calendar events.
+- The plugin names its version in its MCP connection. Workspace discovery
+  reports `agentPlugin`: when NoFray expects a newer plugin, it gives the
+  update commands for Claude Code and Codex; restart the client afterwards.
+
 ## 0.7.13 - 2026-12-15
 
 - Create or replace the Preparation or Notes of an existing meeting with one
