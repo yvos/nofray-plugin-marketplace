@@ -271,7 +271,13 @@ interpretation in the client. Extract source-grounded actionable intent and
 explicit existing-task changes there, preserving source references and
 uncertainty. Use NoFray only for canonical task/project/contact discovery and
 the authorized proposal, resolve, apply and read-back workflow. The MCP surface
-does not accept transcript text or generate meeting minutes.
+does not accept transcript uploads.
+
+With `meetingOperations`, ask “Prepare tomorrow’s review with the agenda in this
+chat and the latest email” or “Process yesterday’s meeting in NoFray, review
+the proposals with me and then draft minutes.” NoFray runs the selected AI
+connection. Analysis may create tasks automatically. Minutes use a saved
+analysis. Review the Preparation and any cited excerpts before saving.
 
 For a meeting-read test, ask:
 

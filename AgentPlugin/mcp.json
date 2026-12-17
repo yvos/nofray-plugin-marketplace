@@ -3,7 +3,7 @@
   "mcpServers": {
     "nofray": {
       "type": "streamable-http",
-      "url": "http://127.0.0.1:7341/mcp?plugin=0.7.14"
+      "url": "http://127.0.0.1:7341/mcp?plugin=0.8.0"
     }
   }
 }
