@@ -1,9 +1,5 @@
 # Changelog
 
-## 0.8.0 - 2026-12-17
-
-- Run meeting analysis, draft minutes and review a generated Preparation through NoFray when discovery offers meetingOperations. Include optional authorized excerpts from conversation, email and other sources.
-
 ## 0.7.14 - 2026-12-16
 
 - Meeting search also lists events from the calendars selected in NoFray that

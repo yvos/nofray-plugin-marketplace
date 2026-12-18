@@ -1,7 +1,7 @@
 {
   "name": "nofray",
-  "version": "0.8.0",
-  "description": "Manage NoFray tasks, projects, contacts, and notes through the live v2 contract; prepare meetings, analyze actions and draft minutes with NoFray.",
+  "version": "0.7.14",
+  "description": "Manage NoFray tasks, projects, contacts, and notes through the live v2 contract; read meeting context.",
   "author": {
     "name": "NoFray"
   },
